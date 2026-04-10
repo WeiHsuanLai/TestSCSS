@@ -1,0 +1,39 @@
+// @extend 的作用：
+// 1. 樣式繼承：允許一個選擇器繼承另一個選擇器的所有樣式屬性。
+// 2. 保持 DRY 原則：減少重複的 CSS 代碼，讓多個元素共享同一組基礎樣式。
+// 3. 編譯優化：與 @mixin 不同，@extend 會在編譯後的 CSS 中將多個選擇器合併在同一個規則下（如：.a, .b { ... }），
+//    這能有效減少生成的 CSS 文件體積。
+// 4. 搭配占位符 (%)：通常與 % 占位符選擇器配合使用，這些樣式只會在使用 @extend 時被輸出。
+
+html {
+	font-size: 12px;
+	color: #333;
+}
+
+// 1. 定義一個占位符 (Placeholder Selector)
+// 這段代碼在編譯成 CSS 時不會出現
+%box-style {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.container {
+	font-size: 14px;
+	.header {
+        @extend %box-style; // 2. 在這裡引用它
+		width: 50%;
+		height: 30px;
+		.left {
+			float: left; // 左浮动
+		}
+	}
+	.footer {
+        @extend %box-style; // 2. 在這裡再次引用它
+		background-color: green;
+        color: white;
+	}
+    &::after {
+        display: inline-block; // 3. 使用 & 符號來創建一個偽元素
+    }
+}

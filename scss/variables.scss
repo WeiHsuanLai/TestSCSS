@@ -1,0 +1,73 @@
+// SCSS 變量 (Variables) 的作用與規則：
+// 1. 定義與識別：使用 $ 符號作為開頭（例如：$color: #fff;），變量必須先定義才能使用。
+// 2. 資料類型：可以儲存顏色、數字（含單位）、字串、布林值、null 或清單 (list/map)。
+// 3. 作用域 (Scope)：
+//    - 在文件頂層定義的變量為「全域變量」，全檔案皆可讀取。
+//    - 在選擇器內部定義的則為「區域變量」，僅限該區塊及其子層使用。
+//    - 使用 !global 標記可將區域變量升級為全域。
+// 4. 命名規則：推薦使用破折號 (kebab-case) 命名（如 $primary-color），SCSS 中底線與破折號在變量名中是視為相同的。
+// 5. 數學運算：變量可直接進行加 (+)、減 (-)、乘 (*)、除 (/) 運算（除法在某些情況下需配合 math.div 或括號）。
+// 6. 插值 (Interpolation)：若要在選擇器名稱或屬性名中使用變量，需使用 #{$variable} 語法。
+
+// 範例開始：
+$primary-color: #3498db;     // 主色調 (藍色)
+$secondary-color: #2ecc71;   // 次色調 (綠色)
+$warning-color: #e74c3c;     // 警告色 (紅色)
+$base-font-size: 16px;       // 基礎字體大小
+$default-border-radius: 8px; // 預設圓角值
+
+// 2. 變量的應用：在樣式規則中直接引用變量
+.card {
+    background-color: white;
+    border: 1px solid lighten($primary-color, 30%); // 3. 內置函數：將顏色調亮 30%
+    border-radius: $default-border-radius;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+
+    .card-title {
+        color: $primary-color;
+        font-size: $base-font-size * 1.25; // 4. 數學運算：變量可以進行加減乘除
+        margin-bottom: 10px;
+    }
+
+    .card-text {
+        color: #666;
+        font-size: $base-font-size;
+        line-height: 1.5;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 10px 20px;
+        background-color: $secondary-color;
+        color: white;
+        border-radius: $default-border-radius / 2; // 數學運算
+        text-decoration: none;
+
+        &:hover {
+            background-color: darken($secondary-color, 10%); // 將顏色調暗 10%
+        }
+
+        &.btn-alert {
+            background-color: $warning-color;
+        }
+    }
+}
+
+// !global 作用域範例：
+.theme-config {
+    // 區域變量：僅在此選擇器內部有效
+    $local-spacing: 30px; 
+    
+    // 使用 !global 標記：將區域變量升級為全域變量，使其可以在外部被讀取
+    $theme-accent-color: #9b59b6 !global; 
+
+    padding: $local-spacing;
+    border-top: 5px solid $theme-accent-color;
+}
+
+.external-box {
+    // background-color: $local-spacing; // 這行會報錯，因為 $local-spacing 在外部不可見
+    background-color: $theme-accent-color; // 正常運行，因為它被宣告為 !global
+    padding: 15px;
+}

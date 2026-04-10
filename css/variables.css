@@ -1,0 +1,41 @@
+.card {
+  background-color: white;
+  border: 1px solid rgb(181.9539748954, 217.9372384937, 242.0460251046);
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+.card .card-title {
+  color: #3498db;
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+.card .card-text {
+  color: #666;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.card .btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #2ecc71;
+  color: white;
+  border-radius: 4px;
+  text-decoration: none;
+}
+.card .btn:hover {
+  background-color: rgb(36.616, 162.384, 89.948);
+}
+.card .btn.btn-alert {
+  background-color: #e74c3c;
+}
+
+.theme-config {
+  padding: 30px;
+  border-top: 5px solid #9b59b6;
+}
+
+.external-box {
+  background-color: #9b59b6;
+  padding: 15px;
+}/*# sourceMappingURL=variables.css.map */

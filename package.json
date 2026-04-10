@@ -1,0 +1,14 @@
+{
+  "name": "testscss",
+  "version": "1.0.0",
+  "description": "SCSS compilation test project",
+  "main": "index.js",
+  
+  "scripts": {
+    "build-css": "sass scss:css --style=compressed",
+    "watch-css": "sass --watch scss:css --style=expanded"
+  },
+  "devDependencies": {
+    "sass": "^1.99.0"
+  }
+}
